@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Craftfolio — portfolios &amp; resumes</title>
+  <meta name="description" content="Make a fun portfolio site or a clean, simple resume. Edit, preview, download." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">✦</span>
+        <span>craft<span>folio</span></span>
+      </a>
+      <nav class="topnav">
+        <a href="#import">import</a>
+        <a href="#mode">mode</a>
+        <a href="#builder">edit</a>
+        <a href="#preview">preview</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">portfolio &amp; resume maker</p>
+          <h1>Make something <span class="scribble">fun<svg class="scribble-line" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9c18-7 34 3 52-2s32-6 64 1" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>, or keep it simple.</h1>
+          <p class="lede">Pick a vibe, fill in your story, and export a page you can share. Playful portfolios for showing work. Clean resumes for applying.</p>
+          <div class="emoji-row" aria-hidden="true">
+            <span>✏️</span><span>🎨</span><span>📐</span><span>🚀</span><span>✦</span><span>💼</span><span>📄</span>
+          </div>
+          <div class="hero-pills">
+            <span>live preview</span>
+            <span>import your work</span>
+            <span>download HTML</span>
+            <span>print / PDF</span>
+          </div>
+          <p class="typing-bar" aria-hidden="true">
+            <span class="typing-dot"></span>
+            <span id="typing-text"></span><span class="typing-caret"></span>
+          </p>
+        </div>
+        <aside class="hero-card" aria-label="Quick start">
+          <p class="hero-card-kicker">quick start</p>
+          <p>Describe yourself in a sentence. We’ll fill the form — then you tweak it.</p>
+          <label class="sr-only" for="quick-prompt">Describe yourself</label>
+          <textarea id="quick-prompt" rows="3" placeholder="I’m Maya Chen, a product designer. I know Figma and research. I shipped a travel app at Notion."></textarea>
+          <button type="button" class="btn btn-primary" id="quick-fill">Fill my details</button>
+          <div class="chip-row" id="prompt-chips">
+            <button type="button" data-prompt="I’m Jordan Lee, a frontend engineer. Skills: React, TypeScript, CSS. Built a habit tracker. Worked at Shopify.">dev</button>
+            <button type="button" data-prompt="I’m Priya Shah, a graphic designer skilled in branding, Photoshop, and Illustrator. Designed a rebrand for a cafe.">designer</button>
+            <button type="button" data-prompt="I’m Sam Okonkwo, a marketing manager. Grew email conversion 40%. Worked at HubSpot. Studied at NYU.">marketing</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="wrap">
+        <section class="chat" id="chat" aria-label="Chat with Teejay">
+          <button type="button" class="chat-toggle" id="chat-toggle" aria-expanded="false" aria-controls="chat-panel">
+            <span class="chat-toggle-dot"></span>
+            <span>Ask Teejay</span>
+            <span class="chat-toggle-hint">your portfolio buddy</span>
+          </button>
+          <div class="chat-panel" id="chat-panel" hidden>
+            <div class="chat-log" id="chat-log" aria-live="polite"></div>
+            <form class="chat-form" id="chat-form" autocomplete="off">
+              <label class="sr-only" for="chat-input">Message Teejay</label>
+              <input id="chat-input" name="chat-input" placeholder="Ask about skills, a project, your bio…" />
+              <button type="submit" class="btn btn-primary">Send</button>
+            </form>
+            <p class="chat-hint">Teejay is a local helper — nothing is sent anywhere. Try “add React to my skills” or “give me a punchy bio”.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="import" class="import-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Bring your work in</h2>
+          <p>Drop images, a saved Craftfolio file, or a text resume. Files stay on this device.</p>
+        </div>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Import files">
+          <input id="import-files" class="sr-only" type="file" multiple accept="image/*,.json,.txt,.md,.html,.htm,.pdf" />
+          <p class="dropzone-title">Drop files here, or click to browse</p>
+          <p class="dropzone-hint">Images become projects. JSON restores a saved draft. Text or HTML fills what we can parse. A photo named like <em>portrait</em> or <em>headshot</em> is used as your profile picture.</p>
+          <div class="chip-row">
+            <button type="button" class="btn btn-ghost" id="browse-import">Choose files</button>
+            <button type="button" class="btn btn-ghost" id="export-json">Save draft JSON</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mode" class="mode-section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What are you making?</h2>
+          <p>Switch anytime. Same details, different look.</p>
+        </div>
+        <div class="mode-toggle" role="tablist" aria-label="Document type">
+          <button type="button" class="mode-btn is-on" data-mode="fun" role="tab" aria-selected="true">
+            <strong>Fun portfolio</strong>
+            <span>Color, personality, project-first pages</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="simple" role="tab" aria-selected="false">
+            <strong>Simple resume</strong>
+            <span>Quiet layout, easy to print and send</span>
+          </button>
+        </div>
+
+        <p class="template-label" id="template-heading">Portfolio looks</p>
+        <div class="template-grid" id="template-grid"></div>
+      </div>
+    </section>
+
+    <section id="builder" class="builder">
+      <div class="wrap builder-grid">
+        <form id="cv-form" class="editor" autocomplete="on">
+          <div class="editor-head">
+            <h2>Your details</h2>
+            <div class="editor-actions">
+              <button type="button" class="btn btn-ghost" id="load-sample">Load sample</button>
+              <button type="button" class="btn btn-ghost" id="clear-form">Clear</button>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>Personal info <span class="hint">optional</span></legend>
+            <div class="row-2">
+              <label>Full name
+                <input id="fullName" name="fullName" placeholder="Maya Chen" />
+              </label>
+              <label>Headline
+                <input id="headline" name="headline" placeholder="Product designer" />
+              </label>
+            </div>
+            <label>Photo URL or uploaded image <span class="hint">optional</span>
+              <input id="photo" name="photo" placeholder="https://… or upload below" />
+            </label>
+            <div class="photo-row">
+              <input id="photo-file" class="sr-only" type="file" accept="image/*" />
+              <button type="button" class="btn btn-ghost" id="upload-photo">Upload photo</button>
+              <span class="hint" id="photo-status"></span>
+            </div>
+            <div class="row-2">
+              <label>Email
+                <input id="email" name="email" type="email" placeholder="maya@example.com" />
+              </label>
+              <label>Phone <span class="hint">optional</span>
+                <input id="phone" name="phone" placeholder="+1 415 555 0199" />
+              </label>
+            </div>
+            <label>Location
+              <input id="location" name="location" placeholder="Brooklyn, NY" />
+            </label>
+            <div class="row-2">
+              <label>LinkedIn
+                <input id="linkedin" name="linkedin" type="url" placeholder="https://linkedin.com/in/…" />
+              </label>
+              <label>GitHub
+                <input id="github" name="github" type="url" placeholder="https://github.com/…" />
+              </label>
+            </div>
+            <div class="row-2">
+              <label>Website
+                <input id="website" name="website" type="url" placeholder="https://…" />
+              </label>
+              <label>Other / social
+                <input id="other" name="other" type="url" placeholder="https://…" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Summary <span class="hint">optional</span></legend>
+            <label class="sr-only" for="bio">Summary</label>
+            <textarea id="bio" name="bio" rows="3" placeholder="A line about what you do and what you care about."></textarea>
+          </fieldset>
+
+          <fieldset>
+            <legend>Experience <span class="hint">optional</span></legend>
+            <div id="experience-list"></div>
+            <button type="button" class="btn btn-add" id="add-experience">+ Add role</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Projects / work <span class="hint">optional</span></legend>
+            <p class="hint field-lead">Add pieces by hand, or import screenshots and files above.</p>
+            <div id="projects-list"></div>
+            <button type="button" class="btn btn-add" id="add-project">+ Add project</button>
+            <input id="work-files" class="sr-only" type="file" multiple accept="image/*,.pdf,.html" />
+            <button type="button" class="btn btn-add" id="import-work">+ Import work files</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Education <span class="hint">optional</span></legend>
+            <div id="education-list"></div>
+            <button type="button" class="btn btn-add" id="add-education">+ Add school</button>
+          </fieldset>
+
+          <fieldset>
+            <legend>Skills <span class="hint">optional</span></legend>
+            <div id="skills-list"></div>
+            <button type="button" class="btn btn-add" id="add-skill">+ Add skill</button>
+          </fieldset>
+
+          <p class="privacy">Nothing is uploaded. Drafts save in this browser.</p>
+        </form>
+
+        <div id="preview" class="preview-pane">
+          <div class="preview-bar">
+            <h2>Preview</h2>
+            <div class="preview-bar-actions">
+              <button type="button" class="btn btn-ghost" id="print-btn">Print / PDF</button>
+              <button type="button" class="btn btn-ghost" id="fullscreen-btn">Full screen</button>
+              <button type="button" class="btn btn-primary" id="download-btn">Download HTML</button>
+            </div>
+          </div>
+          <div class="preview-stage" id="preview-stage"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <p>Craftfolio — make a page that looks like you, or a resume that stays out of the way.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
